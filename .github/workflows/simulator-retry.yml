@@ -1,0 +1,16 @@
+name: Tap Test simulator retry
+on:
+  push:
+    branches: [tap-test-simulator]
+permissions:
+  contents: read
+jobs:
+  test:
+    runs-on: macos-26
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@v4
+      - run: |
+          xcodebuild -version
+          xcrun simctl list devices available
+          bash scripts/test-simulator.sh
